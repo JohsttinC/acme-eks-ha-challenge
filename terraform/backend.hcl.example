@@ -1,0 +1,5 @@
+bucket       = "tu-bucket-tfstate-unico"
+key          = "eks-ha/terraform.tfstate"
+region       = "us-east-2"
+encrypt      = true
+use_lockfile = true
