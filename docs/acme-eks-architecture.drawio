@@ -1,0 +1,143 @@
+<mxfile host="app.diagrams.net" agent="5.0">
+  <diagram id="acme-eks-ha" name="ACME EKS Architecture">
+    <mxGraphModel dx="3142" dy="1181" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#232F3E;" value="ACME Financial Platform - Arquitectura Alta Disponibilidad en AWS EKS (us-east-2)" vertex="1">
+          <mxGeometry height="35" width="900" x="250" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="users" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" value="Usuarios / Clientes&#xa;(Tráfico HTTP/TCP:80)" vertex="1">
+          <mxGeometry height="70" width="150" x="40" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="aws_cloud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#232F3E;strokeWidth=2;verticalAlign=top;align=center;spacingLeft=15;spacingTop=8;fontStyle=1;fontSize=14;fontColor=#232F3E;" value="AWS Cloud — Región us-east-2 (Ohio)" vertex="1">
+          <mxGeometry height="850" width="1120" x="240" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="eks_cp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=11;" value="Amazon EKS Control Plane&#xa;(v1.31 - Multi-AZ Managed)&#xa;API Server | etcd | Scheduler" vertex="1">
+          <mxGeometry height="80" width="210" x="265" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="kms" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="AWS KMS&#xa;Cifrado de Secretos EKS" vertex="1">
+          <mxGeometry height="55" width="210" x="265" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="iam" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" value="AWS IAM &amp; OIDC&#xa;Cluster &amp; Node Roles (IRSA)" vertex="1">
+          <mxGeometry height="55" width="210" x="265" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="cw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" value="Amazon CloudWatch&#xa;Logs &amp; Container Insights" vertex="1">
+          <mxGeometry height="55" width="210" x="265" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_tf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="Terraform IaC + S3 Backend&#xa;Estado Remoto &amp; Lockfile" vertex="1">
+          <mxGeometry height="65" width="210" x="265" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#147EBA;strokeWidth=2;verticalAlign=top;align=center;spacingLeft=15;spacingTop=8;fontStyle=1;fontSize=13;fontColor=#147EBA;" value="VPC: acme-eks-cluster-vpc (10.0.0.0/16)" vertex="1">
+          <mxGeometry height="780" width="830" x="505" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="igw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" value="Internet Gateway (IGW)" vertex="1">
+          <mxGeometry height="40" width="180" x="830" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="az1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#888888;dashed=1;verticalAlign=top;align=center;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#444444;" value="Availability Zone: us-east-2a" vertex="1">
+          <mxGeometry height="655" width="380" x="525" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="pub_sub1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF5EB;strokeColor=#3B873E;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#2E6B30;" value="Subred Pública 1 (10.0.1.0/24)" vertex="1">
+          <mxGeometry height="150" width="350" x="540" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="nat_gw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" value="NAT Gateway&#xa;(Elastic IP)" vertex="1">
+          <mxGeometry height="50" width="130" x="555" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="priv_sub1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF3FA;strokeColor=#147EBA;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#0F5F8C;" value="Subred Privada 1 (10.0.11.0/24)&amp;nbsp;" vertex="1">
+          <mxGeometry height="420" width="350" x="540" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="node1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E7;strokeColor=#D79B00;verticalAlign=top;align=center;spacingTop=6;fontStyle=1;fontSize=11;" value="Worker Node 1 (EC2 t3.small - AL2023)&#xa;ip-10-0-11-113.us-east-2.compute.internal" vertex="1">
+          <mxGeometry height="365" width="320" x="555" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="pod1_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" value="Pod: acme-web (Réplica 1)&#xa;nginx:1.27-alpine | Port 80&#xa;Requests: 100m CPU / 128Mi" vertex="1">
+          <mxGeometry height="65" width="280" x="575" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="pod1_b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;fontSize=10;" value="Pod: acme-web (Auto-Scale)&#xa;HPA Target: 50% CPU (2..6 Réplicas)" vertex="1">
+          <mxGeometry height="55" width="280" x="575" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="addons1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" value="System Pods (kube-system)&#xa;vpc-cni | kube-proxy | coredns | metrics-server" vertex="1">
+          <mxGeometry height="50" width="280" x="575" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="sg_node1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" value="Security Group: Node SG&#xa;(Tráfico interno clúster + NodePort desde VPC)" vertex="1">
+          <mxGeometry height="50" width="280" x="575" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="az2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#888888;dashed=1;verticalAlign=top;align=center;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#444444;" value="Availability Zone: us-east-2b" vertex="1">
+          <mxGeometry height="655" width="380" x="935" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="pub_sub2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF5EB;strokeColor=#3B873E;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#2E6B30;" value="Subred Pública 2 (10.0.2.0/24)" vertex="1">
+          <mxGeometry height="150" width="350" x="950" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="nlb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;fontStyle=1;fontSize=11;" value="AWS Network Load Balancer (NLB - Internet-Facing)&#xa;Service: acme-web-svc (LoadBalancer TCP:80 -&gt; TargetPort 80)" vertex="1">
+          <mxGeometry height="50" width="600" x="620" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="priv_sub2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF3FA;strokeColor=#147EBA;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#0F5F8C;" value="Subred Privada 2 (10.0.12.0/24) — Sin IP Pública" vertex="1">
+          <mxGeometry height="420" width="350" x="950" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="node2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E7;strokeColor=#D79B00;verticalAlign=top;align=center;spacingTop=6;fontStyle=1;fontSize=11;" value="Worker Node 2 (EC2 t3.small - AL2023)&#xa;ip-10-0-12-221.us-east-2.compute.internal" vertex="1">
+          <mxGeometry height="365" width="320" x="965" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="pod2_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" value="Pod: acme-web (Réplica 2)&#xa;nginx:1.27-alpine | Port 80&#xa;Liveness &amp; Readiness Probes" vertex="1">
+          <mxGeometry height="65" width="280" x="985" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="pod2_b" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;fontSize=10;" value="Pod: acme-web (Auto-Scale)&#xa;HPA Target: 50% CPU (2..6 Réplicas)" vertex="1">
+          <mxGeometry height="55" width="280" x="985" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="addons2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" value="System Pods (kube-system)&#xa;vpc-cni | kube-proxy | coredns" vertex="1">
+          <mxGeometry height="50" width="280" x="985" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="sg_node2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" value="Managed Node Group (EKS)&#xa;min: 2 | desired: 2 | max: 3 (Multi-AZ)" vertex="1">
+          <mxGeometry height="50" width="280" x="985" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#232F3E;" target="igw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="115" y="165" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="igw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#232F3E;" target="nlb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="nlb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#147EBA;" target="pod1_a">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="395" />
+              <mxPoint x="715" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="nlb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#147EBA;" target="pod2_a">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1125" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="priv_sub1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;dashed=1;strokeColor=#3B873E;" target="nat_gw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="priv_sub2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;dashed=1;strokeColor=#3B873E;" target="nat_gw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="405" />
+              <mxPoint x="650" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="eks_cp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;dashed=1;strokeColor=#D79B00;" target="node1">
+          <mxGeometry relative="1" x="-0.1664" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="200" />
+              <mxPoint x="490" y="200" />
+              <mxPoint x="490" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
